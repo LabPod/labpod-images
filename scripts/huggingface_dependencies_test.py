@@ -12,12 +12,18 @@ class HuggingFaceDependenciesTest(unittest.TestCase):
     def test_interdependent_runtime_packages_are_exactly_pinned(self):
         lines = (IMAGE / "requirements.txt").read_text().splitlines()
         requirements = [line for line in lines if line and not line.startswith("#")]
-        pins = dict(line.split("==") for line in requirements)
-        self.assertEqual(set(pins), {"transformers", "peft", "trl", "accelerate", "bitsandbytes"})
+        pins = dict(line.split("==", 1) for line in requirements if not line.startswith("transformers"))
+        self.assertEqual(set(pins), {"peft", "trl", "accelerate", "bitsandbytes"})
         for package, version in pins.items():
             with self.subTest(package=package):
                 self.assertRegex(version, r"^\d+\.\d+\.\d+$")
-        self.assertEqual(pins["transformers"], "5.18.0")
+
+    def test_only_the_cuda_121_python_keeps_the_old_transformers(self):
+        lines = (IMAGE / "requirements.txt").read_text().splitlines()
+        self.assertEqual([line for line in lines if line.startswith("transformers")], [
+            'transformers==5.18.0; python_version < "3.11"',
+            'transformers==5.25.0; python_version >= "3.11"',
+        ])
 
     def test_application_install_cannot_replace_the_cuda_pinned_torch(self):
         text = (IMAGE / "Dockerfile").read_text().replace("\\\n", " ")

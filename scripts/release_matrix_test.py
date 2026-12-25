@@ -1,6 +1,7 @@
 import importlib.util
 import copy
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,14 +61,14 @@ class ReleaseMatrixTest(unittest.TestCase):
         previous = copy.deepcopy(current)
         hf = next(item for item in previous["images"] if item["name"] == "llm-huggingface")
         for artifact in [hf["published"], *hf["published"]["variants"]]:
-            artifact["ref"] = artifact["ref"].replace(":v3-", ":v2-")
+            artifact["ref"] = artifact["ref"].replace(":v4-", ":v3-")
             artifact["definition_digest"] = "sha256:" + "0" * 64
         scope = MODULE.publication_scope(previous)
         self.assertEqual(self.package_names(scope), ["llm-huggingface"])
         self.assertEqual(self.names_and_tags(scope), [
-            ("llm-huggingface", "v3-cu121"),
-            ("llm-huggingface", "v3-cu126"),
-            ("llm-huggingface", "v3-cu129"),
+            ("llm-huggingface", "v4-cu121"),
+            ("llm-huggingface", "v4-cu126"),
+            ("llm-huggingface", "v4-cu129"),
         ])
 
     def test_unchanged_metadata_never_republishes_existing_images(self):
@@ -84,12 +85,12 @@ class ReleaseMatrixTest(unittest.TestCase):
 
     def test_family_versions_are_independent_but_channels_share_a_version(self):
         variants = MODULE.load_variants()
-        self.assertEqual(MODULE.package_current_tag("llm-huggingface", variants), "v3-cu126")
+        self.assertEqual(MODULE.package_current_tag("llm-huggingface", variants), "v4-cu126")
         self.assertEqual(MODULE.package_current_tag("pytorch-jupyter", variants), "v2-cu126")
         with tempfile.TemporaryDirectory() as directory:
             catalog = Path(directory) / "matrix.json"
             changed = copy.deepcopy(variants)
-            next(item for item in changed if item["name"] == "llm-huggingface")["tag"] = "v4-cu121"
+            next(item for item in changed if item["name"] == "llm-huggingface")["tag"] = "v5-cu121"
             catalog.write_text(json.dumps({"variants": changed}))
             with self.assertRaisesRegex(ValueError, "shared vN.*family"):
                 MODULE.load_variants(catalog)
@@ -138,7 +139,7 @@ class ReleaseMatrixTest(unittest.TestCase):
         tags = self.names_and_tags(scope)
         self.assertNotIn(("code-server", "latest"), tags)
         for name, tag in tags:
-            version = "v3" if name == "llm-huggingface" else "v2"
+            version = "v4" if name == "llm-huggingface" else "v2"
             self.assertTrue(tag == version or tag.startswith(version + "-"), tag)
 
         expected_new = {
@@ -154,7 +155,7 @@ class ReleaseMatrixTest(unittest.TestCase):
             "parallel-dev",
         ):
             expected_new.update(
-                (name, f"{'v3' if name == 'llm-huggingface' else 'v2'}-{channel}")
+                (name, f"{'v4' if name == 'llm-huggingface' else 'v2'}-{channel}")
                 for channel in ("cu121", "cu126", "cu129")
             )
         self.assertTrue(expected_new.issubset(set(tags)))
@@ -183,14 +184,14 @@ class ReleaseMatrixTest(unittest.TestCase):
     def test_default_tags_follow_an_advanced_release_prefix(self):
         with tempfile.TemporaryDirectory() as directory:
             catalog = Path(directory) / "matrix.json"
-            source = MODULE.CATALOG.read_text().replace('"tag": "v2', '"tag": "v3')
+            source = re.sub(r'"tag": "v\d+', '"tag": "v9', MODULE.CATALOG.read_text())
             catalog.write_text(source)
             variants = MODULE.load_variants(catalog)
             names = list(dict.fromkeys(item["name"] for item in variants))
             for name in names:
                 with self.subTest(name=name):
                     default_tag = MODULE.package_current_tag(name, variants)
-                    self.assertTrue(default_tag == "v3" or default_tag.startswith("v3-"))
+                    self.assertTrue(default_tag == "v9" or default_tag.startswith("v9-"))
                     self.assertIn(
                         (name, default_tag),
                         {(item["name"], item["tag"]) for item in variants},

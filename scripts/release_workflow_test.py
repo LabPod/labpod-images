@@ -39,7 +39,7 @@ EXPECTED_VARIANTS.update(
     }
 )
 EXPECTED_VARIANTS.update(
-    (name, f"{'v3' if name == 'llm-huggingface' else 'v2'}-{channel}")
+    (name, f"{'v4' if name == 'llm-huggingface' else 'v2'}-{channel}")
     for name in (
         "llm-huggingface",
         "comfyui-stable-diffusion",

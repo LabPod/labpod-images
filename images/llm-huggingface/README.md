@@ -9,8 +9,16 @@ dependency silently replace it with a different wheel.
 and bitsandbytes packages together. Transformers 5.19.0 introduced an
 import-time call to `torch.accelerator`, which is absent from Torch 2.5.1
 ([upstream issue](https://github.com/huggingface/transformers/issues/49380)).
-5.18.0 is the preceding release. TRL 1.14.2 retains Python 3.10 support needed
-by Ubuntu 22.04; TRL 1.15.0 requires Python 3.11.
+The CUDA 12.1 image therefore stays on 5.18.0, the preceding release. The CUDA
+12.6/12.9 images use 5.25.0, which needs Python 3.11 and Torch 2.6. The Python
+version selects the pin: CUDA 12.1 has Python 3.10, the others have 3.12.
+TRL 1.14.2 retains Python 3.10 support needed by Ubuntu 22.04; TRL 1.15.0
+requires Python 3.11.
+
+Before 5.25.0, `transformers serve` does not enforce its `force_model` pin
+(CVE-2026-145808): any client that reaches the server can load other models.
+Nothing in these images starts that command. Do not run it in the CUDA 12.1
+image.
 
 Every image build runs `runtime-smoke.py` offline with two CPU threads. It
 checks the Torch wheel/CUDA identity, package and trainer imports, and tiny
