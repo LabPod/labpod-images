@@ -23,7 +23,7 @@ package pages are authoritative once the workflow has published the images.
 | `uv-jupyterlab` | Lightweight uv/Python and JupyterLab | `v2-py312` | 420 MB |
 | `r-ml-jupyterlab` | R ML packages, IRkernel, and JupyterLab | `v2-cpu` | 2.4 GB |
 | `rstudio-server` | Rootless, proxy-authenticated RStudio Server | `v2-cpu` | 1.8 GB |
-| `llm-huggingface` | Hugging Face fine-tuning/inference stack | `v3-cu121`, `v3-cu126`, `v3-cu129` | 4.9 GB, 5.3 GB, 5.5 GB |
+| `llm-huggingface` | Hugging Face fine-tuning/inference stack | `v4-cu121`, `v4-cu126`, `v4-cu129` | 4.9 GB, 5.3 GB, 5.5 GB |
 | `comfyui-stable-diffusion` | ComfyUI without bundled model weights | `v2-cu121`, `v2-cu126`, `v2-cu129` | 4.8 GB, 5.2 GB, 5.4 GB |
 | `cuda-composite` | CUDA, JupyterLab, MLflow, Aim, code-server | `v2-cu121`, `v2-cu126`, `v2-cu129` | 2.1 GB, 2.5 GB, 2.7 GB |
 | `parallel-dev` | CUDA/MPI/OpenMP toolchain and OSS code-server | `v2-cu121`, `v2-cu126`, `v2-cu129` | 5.0 GB, 5.6 GB, 5.9 GB |
@@ -38,7 +38,7 @@ podman pull ghcr.io/labpod/pytorch-jupyter:v2-cu126
 
 Release tags are immutable. The workflow refuses to overwrite an existing
 release tag; a source or dependency update must advance that image family's
-release prefix. Families version independently: Hugging Face is `v3` while
+release prefix. Families version independently: Hugging Face is `v4` while
 unchanged families remain `v2`. All CUDA channels within one family share its
 prefix because they share a Dockerfile and build context. Tag
 suffixes such as `cu121`, `cu126`, `cu129`, `cu125`, `py312`, and `cpu`

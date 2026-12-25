@@ -259,29 +259,29 @@
         "TORCH_VERSION": "2.8.0"
       },
       "variant_build_args": {
-        "v3-cu121": {
+        "v4-cu121": {
           "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.1.1-runtime-ubuntu22.04",
           "TORCH_CUDA": "cu121",
           "TORCH_VERSION": "2.5.1"
         },
-        "v3-cu126": {
+        "v4-cu126": {
           "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.6.3-runtime-ubuntu24.04",
           "TORCH_CUDA": "cu126",
           "TORCH_VERSION": "2.8.0"
         },
-        "v3-cu129": {
+        "v4-cu129": {
           "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.9.1-runtime-ubuntu24.04",
           "TORCH_CUDA": "cu129",
           "TORCH_VERSION": "2.8.0"
         }
       },
       "published": {
-        "ref": "ghcr.io/labpod/llm-huggingface:v3-cu126",
-        "definition_digest": "sha256:25ef922b7f2db0f0a10fe18c90e0b8101f093e99bd0fcedb6e586d608fccc07e",
+        "ref": "ghcr.io/labpod/llm-huggingface:v4-cu126",
+        "definition_digest": "sha256:59bbe10b0231dcedc4c741f3f9d6d60ec87db387bc795ccb575317d8aca1d9e7",
         "variants": [
           {
-            "ref": "ghcr.io/labpod/llm-huggingface:v3-cu121",
-            "definition_digest": "sha256:08b535dfa1bad449bcaadb469d5585a342662ae4b4a121e0f72863acf7a82026",
+            "ref": "ghcr.io/labpod/llm-huggingface:v4-cu121",
+            "definition_digest": "sha256:5a647d5efc57b90004ec4bc13c1d95661abbc70b537ed281218473184529837c",
             "build_args": {
               "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.1.1-runtime-ubuntu22.04",
               "TORCH_CUDA": "cu121",
@@ -289,8 +289,8 @@
             }
           },
           {
-            "ref": "ghcr.io/labpod/llm-huggingface:v3-cu129",
-            "definition_digest": "sha256:7574df0f28eea0fb852b52b10a8508819f58792e352163102ada21af8a7ead9b",
+            "ref": "ghcr.io/labpod/llm-huggingface:v4-cu129",
+            "definition_digest": "sha256:a11ca51504e91d830c4265cc70dc406d10186332dabd5be8b7f6b3756c5753a6",
             "build_args": {
               "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.9.1-runtime-ubuntu24.04",
               "TORCH_CUDA": "cu129",

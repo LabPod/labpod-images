@@ -27,7 +27,7 @@ class PublishedMetadataTest(unittest.TestCase):
             "parallel-dev",
         ):
             published = by_name[name]["published"]
-            version = "v3" if name == "llm-huggingface" else "v2"
+            version = "v4" if name == "llm-huggingface" else "v2"
             self.assertTrue(published["ref"].endswith(f":{version}-cu126"))
             self.assertEqual(
                 {item["ref"].rsplit(":", 1)[1] for item in published["variants"]},
