@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE_REFERENCE = re.compile(
     r"\bpkgpl(?:[/\\]|%2f)"
-    r"|\blabpod[/\\]labpod-(?:connect-src|license)\b"
+    r"|\blabpod-(?:connect-src|license|site)\b"
     r"|\blabpod/labpod/(?:issues|pull)/\d+\b"
     r"|(?:\blabpod|(?<![\w/#]))#\d+\b"
     r"|\b(?:issue|ticket|pr)\s+(?:#\s*)?\d+\b"
@@ -38,3 +38,22 @@ class PublicReferencesTest(unittest.TestCase):
         self.assertEqual(
             violations, [], "Use a public URL when citing an upstream issue."
         )
+
+    def test_pattern_detects_private_references(self):
+        # Assembled from parts so this file does not flag itself.
+        private = [
+            "pkgpl" + "/labpod#" + "12",
+            "LabPod/labpod-" + "connect-src",
+            "labpod-" + "license",
+            "labpod-" + "site",
+            "fixes #" + "12",
+            "iss" + "ue 12",
+            "hpc" + "01",
+            "node.inter" + "nal",
+            "/work/alice/DQ" + "ue/tmp",
+        ]
+        for text in private:
+            with self.subTest(text=text):
+                self.assertRegex(text, PRIVATE_REFERENCE)
+        public = "https://github.com/huggingface/transformers/issues/49380"
+        self.assertNotRegex(public, PRIVATE_REFERENCE)
