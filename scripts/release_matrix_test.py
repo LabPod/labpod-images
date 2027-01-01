@@ -50,7 +50,7 @@ class ReleaseMatrixTest(unittest.TestCase):
         )
         self.assertEqual(
             self.names_and_tags(scope),
-            [("code-server", "v2"), ("tensorflow-jupyter", "v2-cu125")],
+            [("code-server", "v2"), ("tensorflow-jupyter", "v3-cu125")],
         )
         self.assertEqual(
             self.package_names(scope), ["code-server", "tensorflow-jupyter"]
@@ -139,7 +139,7 @@ class ReleaseMatrixTest(unittest.TestCase):
         tags = self.names_and_tags(scope)
         self.assertNotIn(("code-server", "latest"), tags)
         for name, tag in tags:
-            version = "v4" if name == "llm-huggingface" else "v2"
+            version = {"llm-huggingface": "v4", "tensorflow-jupyter": "v3"}.get(name, "v2")
             self.assertTrue(tag == version or tag.startswith(version + "-"), tag)
 
         expected_new = {

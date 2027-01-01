@@ -1,7 +1,7 @@
 # LabPod Managed Workspace Images
 
 This repository is the public source and publishing home for LabPod's managed
-workspace container images. The images are built for Podman workspaces and are
+workspace container images. The images are built for Docker workspaces and are
 designed to run as the LabPod workspace owner without requiring a fixed runtime
 user. They target the current LabPod server identity model; image mutations
 kept solely for compatibility with older server releases are not retained.
@@ -16,7 +16,7 @@ package pages are authoritative once the workflow has published the images.
 |---|---|---|---|
 | `code-server` | Browser-based VS Code workspace | `v2` | 180 MB |
 | `pytorch-jupyter` | PyTorch, JupyterLab, TensorBoard, code-server | `v2-cu121`, `v2-cu126`, `v2-cu129` | 4.3 GB, 4.8 GB, 5.0 GB |
-| `tensorflow-jupyter` | TensorFlow, JupyterLab, TensorBoard, code-server | `v2-cu125` | 4.2 GB |
+| `tensorflow-jupyter` | TensorFlow, JupyterLab, TensorBoard, code-server | `v3-cu125` | 6.2 GB |
 | `scipy-jupyter` | CPU data-science and JupyterLab | `v2-py312` | 850 MB |
 | `pytorch-demo` | LabPod demonstration workspace | `v2-cpu`, `v2-cu121`, `v2-cu126`, `v2-cu129` | 2.2 GB, 4.4 GB, 4.9 GB, 5.1 GB |
 | `miniforge-jupyterlab` | conda-forge Python and JupyterLab | `v2-cpu` | 750 MB |
@@ -28,20 +28,20 @@ package pages are authoritative once the workflow has published the images.
 | `cuda-composite` | CUDA, JupyterLab, MLflow, Aim, code-server | `v2-cu121`, `v2-cu126`, `v2-cu129` | 2.1 GB, 2.5 GB, 2.7 GB |
 | `parallel-dev` | CUDA/MPI/OpenMP toolchain and OSS code-server | `v2-cu121`, `v2-cu126`, `v2-cu129` | 5.0 GB, 5.6 GB, 5.9 GB |
 
-Pull an image with Podman, for example:
+Use Docker to pull a published image.
 
 ```bash
-podman pull ghcr.io/labpod/pytorch-jupyter:v2-cu126
+docker pull ghcr.io/labpod/pytorch-jupyter:v2-cu126
 ```
 
 ## Tags and reproducibility
 
 Release tags are immutable. The workflow refuses to overwrite an existing
 release tag; a source or dependency update must advance that image family's
-release prefix. Families version independently: Hugging Face is `v4` while
-unchanged families remain `v2`. All CUDA channels within one family share its
-prefix because they share a Dockerfile and build context. Tag
-suffixes such as `cu121`, `cu126`, `cu129`, `cu125`, `py312`, and `cpu`
+release prefix. Families version independently. Hugging Face is `v4`,
+TensorFlow is `v3`, and the other families are `v2`. All CUDA channels within
+one family share its prefix because they share a Dockerfile and build context.
+Tag suffixes such as `cu121`, `cu126`, `cu129`, `cu125`, `py312`, and `cpu`
 describe runtime compatibility. Weekly rebuilds publish unique, immutable
 `rebuild-<date>-<run>-<attempt>-<release-tag>` audit tags and smoke those bytes
 without moving the release tags consumed by LabPod.

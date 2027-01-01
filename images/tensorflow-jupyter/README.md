@@ -9,28 +9,29 @@ started on demand, while the image's default process is `sleep infinity`.
 The GitHub Actions workflow publishes Linux `amd64` images to
 `ghcr.io/labpod/tensorflow-jupyter` using the following matrix:
 
-| Image tag | CUDA runtime base | Minimum Linux host driver | Python | TensorFlow | GPU architecture |
+| Image tag | CUDA runtime base | CUDA 12 Linux driver floor | Python | TensorFlow | cuDNN |
 | --- | --- | --- | --- | --- | --- |
-| `v2-cu125` | CUDA 12.5.1 on Ubuntu 24.04 | >= 525.60.13 | 3.12 | 2.21.0 (`tensorflow[and-cuda]`, CUDA 12.5+ / cuDNN 9.3) | Pascal (`sm_60`) and newer |
+| `v3-cu125` | CUDA 12.5.1 on Ubuntu 24.04 | >= 525.60.13 | 3.12 | 2.22.1 | 9.10.2.21 |
+| `v2-cu125` | CUDA 12.5.1 on Ubuntu 24.04 | >= 525.60.13 | 3.12 | 2.21.0 | 9.10.2.21 |
 
-Unlike the PyTorch image, TensorFlow's `and-cuda` extra bundles its own CUDA
-user-space through pip `nvidia-*` wheels. The effective CUDA runtime is
-therefore pinned by the TensorFlow version, not by a per-CUDA wheel index, and
-the driver coupling is looser: TensorFlow's CUDA 12 wheels run on any host
-driver `>= 525.60.13` through CUDA minor-version compatibility. That is why a
-single tag covers older driver lines (including the NVIDIA 535 series) without a
-per-CUDA matrix. The `sm_*` range above is the set of compute capabilities the
-tested TensorFlow wheels compile for; confirm it against the release for your
-specific GPU.
+TensorFlow's `and-cuda` extra installs CUDA 12 user-space libraries as Python
+wheels. The driver floor in the table is for CUDA minor-version compatibility,
+which has feature restrictions. The cuDNN pin retains Pascal support. Newer
+cuDNN releases can fail on Pascal during convolution and pooling even when the
+GPU is visible to TensorFlow.
+
+`v2-cu125` remains available for workspaces pinned to TensorFlow 2.21.0.
+TensorBoard is installed explicitly in both tags.
+`v3-cu125` uses NumPy below 2.6 because TensorFlow 2.22.1 fails to import
+with NumPy 2.6.0.
 
 ## Runtime model
 
-- LabPod selects a free image-local UID/GID and maps it to the workspace
-  owner's Linux account; existing image accounts are supported.
+- LabPod runs the Docker container with the workspace owner's runtime UID/GID
+  and provides a writable home directory and `/work`.
 - The image contains CUDA user-space libraries (bundled by
   `tensorflow[and-cuda]`), not an NVIDIA kernel driver. The host must provide a
-  compatible NVIDIA driver and make the GPU available to the rootless Podman
-  container.
+  compatible NVIDIA driver and make the GPU available to the Docker workspace.
 - Python packages live in `/opt/venv`; it is first on `PATH`, so `python3`,
   `pip`, `jupyter`, and `tensorboard` use the image environment without
   modifying Ubuntu's system Python.
@@ -59,14 +60,14 @@ For GPU compute capabilities, see NVIDIA's [CUDA GPUs reference](https://develop
 Build the image with its default arguments (the `cu125` variant):
 
 ```sh
-podman build -t tensorflow-jupyter:cu125 .
+docker build -t tensorflow-jupyter:cu125 .
 ```
 
 From the repository root, use this image directory as the build context:
 
 ```sh
-podman build -t tensorflow-jupyter:cu125 images/tensorflow-jupyter
+docker build -t tensorflow-jupyter:cu125 images/tensorflow-jupyter
 ```
 
-To build another variant, provide `CUDA_BASE_IMAGE` and `TF_VERSION` from the
-matrix in `.github/workflows/images.yml`.
+The release build uses `CUDA_BASE_IMAGE`, `TF_VERSION`, and `CUDNN_VERSION` from
+`.github/image-matrix.json`.
