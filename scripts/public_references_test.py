@@ -13,7 +13,7 @@ PRIVATE_REFERENCE = re.compile(
     r"|\b(?:issue|ticket|pr)\s+(?:#\s*)?\d+\b"
     r"|\b(?:hpc[-_]?\d+|gpu[-_]?(?:server|node)[-_]?\d+|gpu[-_]?\d{2,})\b"
     r"|\b[a-z0-9-]+\.(?:internal|lan|local)\b"
-    r"|/(?:work|home)/[^/\s]+/(?:DQue|\.codex|\.agents)(?:/|\b)",
+    r"|/(?:work|home)/[^/\s]+/(?:\.(?:codex|agents)|(?-i:[A-Z][\w.-]*))(?:/|\b)",
     re.IGNORECASE,
 )
 
@@ -80,7 +80,7 @@ class PublicReferencesTest(unittest.TestCase):
             "iss" + "ue 12",
             "hpc" + "01",
             "node.inter" + "nal",
-            "/work/alice/DQ" + "ue/tmp",
+            "/work/alice/" + "ExampleCheckout/tools",
         ]
         for text in private:
             with self.subTest(text=text):
@@ -109,6 +109,7 @@ class PublicReferencesTest(unittest.TestCase):
             "https://github.com/LabPod/labpod/releases",
             "Run labpod-rstudio for the smoke test.",
             "/usr/local/bin/labpod-rstudio",
+            "/work/comfyui/custom_nodes",
         ]
         for reference in references:
             with self.subTest(reference=reference):
