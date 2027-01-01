@@ -30,9 +30,9 @@
     },
     {
       "name": "tensorflow-jupyter",
-      "tag": "v2-cu125",
+      "tag": "v3-cu125",
       "base": "docker.io/nvidia/cuda:12.5.1-runtime-ubuntu24.04",
-      "tf_version": "2.21.0",
+      "tf_version": "2.22.1",
       "cudnn_version": "9.10.2.21"
     },
     {

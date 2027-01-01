@@ -13,7 +13,7 @@ EXPECTED_VARIANTS = {
     ("pytorch-jupyter", "v2-cu121"),
     ("pytorch-jupyter", "v2-cu126"),
     ("pytorch-jupyter", "v2-cu129"),
-    ("tensorflow-jupyter", "v2-cu125"),
+    ("tensorflow-jupyter", "v3-cu125"),
     ("scipy-jupyter", "v2-py312"),
     ("pytorch-demo", "v2-cpu"),
     ("pytorch-demo", "v2-cu121"),

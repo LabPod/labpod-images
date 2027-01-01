@@ -78,18 +78,18 @@
       "build_args": {
         "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.5.1-runtime-ubuntu24.04",
         "CUDNN_VERSION": "9.10.2.21",
-        "TF_VERSION": "2.21.0"
+        "TF_VERSION": "2.22.1"
       },
       "variant_build_args": {
-        "v2-cu125": {
+        "v3-cu125": {
           "CUDA_BASE_IMAGE": "docker.io/nvidia/cuda:12.5.1-runtime-ubuntu24.04",
           "CUDNN_VERSION": "9.10.2.21",
-          "TF_VERSION": "2.21.0"
+          "TF_VERSION": "2.22.1"
         }
       },
       "published": {
-        "ref": "ghcr.io/labpod/tensorflow-jupyter:v2-cu125",
-        "definition_digest": "sha256:deb386bc1e2b2b4e2f7057ab7115098cbc0eeb475bd60a7f2de8a278ecf1065d",
+        "ref": "ghcr.io/labpod/tensorflow-jupyter:v3-cu125",
+        "definition_digest": "sha256:75bca6897fd4d18a7878985b0c01e9cfc79780572e090d7711ddef3897cb4213",
         "variants": []
       }
     },
